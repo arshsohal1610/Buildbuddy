@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat | BuildBuddy</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/chat.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/chat.js" defer></script>
+</head>
+
+<body class="dashboard-page chat-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            <div class="brand-icon">⚒</div>
+            <span>BuildBuddy</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="explore.html" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span>Explore</span>
+            </a>
+
+            <a href="chat.html" class="nav-item active">
+                <span class="nav-icon">▢</span>
+                <span>Chat</span>
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button type="button" class="sidebar-action" id="themeToggle">
+                <span class="nav-icon" id="themeIcon">☼</span>
+                <span id="themeLabel">Light mode</span>
+            </button>
+
+            <button type="button" class="sidebar-action" id="logoutBtn">
+                <span class="nav-icon">⇥</span>
+                <span>Sign out</span>
+            </button>
+
+            <div class="sidebar-user">
+
+                <div class="sidebar-user-avatar" id="userAvatar">U</div>
+
+                <div class="sidebar-user-info">
+                    <strong id="sidebarUserName">Loading...</strong>
+                    <span id="sidebarUserEmail"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <div class="dashboard-content chat-content">
+
+            <header class="chat-page-header">
+                <span class="section-eyebrow">Messages</span>
+                <h1>Your conversations</h1>
+                <p>Connect, collaborate and bring your ideas to life.</p>
+            </header>
+
+
+            <!-- CHAT APPLICATION -->
+
+            <section class="chat-container">
+
+                <!-- CONVERSATION SIDEBAR -->
+
+                <aside class="chat-conversations">
+
+                    <div class="chat-conversations-header">
+
+                        <h2>Messages</h2>
+
+                        <span id="conversationCount">0</span>
+
+                    </div>
+
+                    <div class="chat-conversation-search">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="conversationSearch"
+                            placeholder="Search conversations..."
+                            aria-label="Search conversations"
+                        >
+
+                    </div>
+
+                    <div
+                        class="conversation-list"
+                        id="conversationList"
+                    >
+
+                        <div class="conversation-loading" id="conversationLoading">
+                            Loading conversations...
+                        </div>
+
+                    </div>
+
+                </aside>
+
+
+                <!-- CHAT WINDOW -->
+
+                <section class="chat-window" id="chatWindow">
+
+                    <!-- Empty conversation state -->
+
+                    <div class="chat-welcome" id="chatWelcome">
+
+                        <div class="chat-welcome-icon">✉</div>
+
+                        <h2>Your space to collaborate</h2>
+
+                        <p>
+                            Select a conversation to start messaging
+                            your BuildBuddies.
+                        </p>
+
+                        <a href="explore.html" class="chat-explore-link">
+                            Find BuildBuddies
+                        </a>
+
+                    </div>
+
+
+                    <!-- Active conversation -->
+
+                    <div class="active-chat" id="activeChat" hidden>
+
+                        <header class="active-chat-header">
+
+                            <div class="active-chat-user">
+
+                                <div class="chat-user-avatar" id="activeChatAvatar">
+                                    U
+                                </div>
+
+                                <div>
+                                    <h3 id="activeChatName">User</h3>
+                                    <span id="activeChatStatus">
+                                        BuildBuddy
+                                    </span>
+                                </div>
+
+                            </div>
+
+                        </header>
+
+
+                        <div
+                            class="chat-messages"
+                            id="chatMessages"
+                            aria-live="polite"
+                        >
+
+                        </div>
+
+
+                        <form class="chat-message-form" id="messageForm">
+
+                            <input
+                                type="text"
+                                id="messageInput"
+                                placeholder="Write a message..."
+                                autocomplete="off"
+                                maxlength="5000"
+                                aria-label="Write a message"
+                                required
+                            >
+
+                            <button type="submit" id="sendMessageBtn">
+                                <span>Send</span>
+                                <span>➤</span>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

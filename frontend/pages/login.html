@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BuildBuddy</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <button class="auth-theme-toggle" id="themeToggle" type="button">
+        ☀️ Light Mode
+    </button>
+
+    <a href="../index.html" class="auth-back-link">← Back home</a>
+
+    <main class="auth-layout">
+
+        <!-- LEFT BRANDING SECTION -->
+        <section class="auth-brand-panel">
+
+            <div class="auth-brand">
+                <div class="auth-brand-icon">⚒</div>
+                <span>BuildBuddy</span>
+            </div>
+
+            <div class="auth-brand-content">
+                <h2>Where great <span>projects</span> find their people.</h2>
+
+                <p>
+                    Join builders shipping side projects,
+                    hackathons and startups together.
+                </p>
+            </div>
+
+            <div class="auth-brand-footer">
+                © BuildBuddy
+            </div>
+
+        </section>
+
+        <!-- RIGHT LOGIN SECTION -->
+        <section class="auth-form-panel">
+
+            <div class="auth-form-heading">
+                <h1>Welcome back</h1>
+                <p class="auth-subtitle">Sign in to keep building.</p>
+            </div>
+
+            <div class="auth-card">
+
+                <form id="loginForm" class="auth-form">
+
+                    <label for="email">Email</label>
+                    <input
+                        id="email"
+                        type="email"
+                        placeholder="Email address"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+                    <input
+                        id="password"
+                        type="password"
+                        placeholder="Password"
+                        required
+                    >
+
+                    <button type="submit">Sign In</button>
+
+                </form>
+
+                <p id="message" class="auth-message"></p>
+
+            </div>
+
+            <p class="auth-footer">
+                New to BuildBuddy?
+                <a href="signup.html">Create an account</a>
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="../js/auth.js"></script>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const message = document.getElementById("message");
+            message.textContent = "Logging in...";
+
+            try {
+                await login(
+                    document.getElementById("email").value,
+                    document.getElementById("password").value
+                );
+
+                message.textContent = "Login successful!";
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+            document.body.classList.toggle("light-theme", theme === "light");
+
+            themeToggle.textContent =
+                theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode";
+
+            localStorage.setItem("buildbuddy-theme", theme);
+        }
+
+        applyTheme(localStorage.getItem("buildbuddy-theme") || "dark");
+
+        themeToggle.addEventListener("click", () => {
+            const isLight = document.body.classList.contains("light-theme");
+            applyTheme(isLight ? "dark" : "light");
+        });
+    </script>
+
+</body>
+</html>

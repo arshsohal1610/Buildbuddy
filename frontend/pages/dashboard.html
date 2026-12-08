@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | BuildBuddy</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <a href="dashboard.html" class="dashboard-brand">
+            <span class="brand-icon">⚒</span>
+            <span>BuildBuddy</span>
+        </a>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="nav-item active" aria-current="page">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="explore.html" class="nav-item">
+                <span class="nav-icon">◎</span>
+                <span>Explore</span>
+            </a>
+
+            <a href="chat.html" class="nav-item">
+                <span class="nav-icon">▢</span>
+                <span>Chat</span>
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button
+                id="themeToggle"
+                class="sidebar-action theme-toggle"
+                type="button"
+                aria-label="Switch theme"
+                title="Switch theme"
+            >
+                ☾
+            </button>
+
+            <button
+                id="logoutBtn"
+                class="sidebar-action logout-action"
+                type="button"
+            >
+                <span>⇥</span>
+                Sign out
+            </button>
+
+            <div class="sidebar-user">
+
+                <div class="sidebar-user-avatar" id="userAvatar">
+                    B
+                </div>
+
+                <div class="sidebar-user-info">
+                    <strong id="sidebarUserName">Builder</strong>
+                    <span id="sidebarUserEmail">Loading account...</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <div class="dashboard-content">
+
+            <!-- WELCOME -->
+            <header class="dashboard-welcome">
+
+                <p class="dashboard-eyebrow">
+                    YOUR WORKSPACE
+                </p>
+
+                <h1>
+                    Welcome back,
+                    <span id="dashboardUserName">Builder</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Discover people, build projects, and bring your ideas to life.
+                </p>
+
+            </header>
+
+
+            <!-- SEARCH AND DISCOVERY -->
+            <section class="dashboard-discovery">
+
+                <div class="dashboard-search">
+
+                    <span class="search-icon" aria-hidden="true">
+                        ⌕
+                    </span>
+
+                    <input
+                        type="search"
+                        id="dashboardSearch"
+                        placeholder="Search projects, skills, or buddies..."
+                        aria-label="Search projects, skills, or buddies"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+                <a href="explore.html" class="find-buddies-button">
+                    Find Buddies
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="dashboard-stats" aria-label="Your statistics">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon projects-icon" aria-hidden="true">
+                        ▱
+                    </div>
+
+                    <strong id="projectCount">0</strong>
+
+                    <span>Projects Created</span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon buddies-icon" aria-hidden="true">
+                        ♧
+                    </div>
+
+                    <strong id="connectedBuddiesCount">0</strong>
+
+                    <span>Buddies Connected</span>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon skills-icon" aria-hidden="true">
+                        ✳
+                    </div>
+
+                    <strong id="skillsCount">0</strong>
+
+                    <span>Skills Added</span>
+
+                </article>
+
+            </section>
+
+
+<!-- CONNECTED BUDDIES -->
+
+
+
+
+            <!-- CREATE PROJECT AND DISCOVER PROJECTS -->
+            <section class="dashboard-workspace">
+
+
+                <!-- CREATE PROJECT -->
+                <section class="dashboard-section create-project-section">
+
+                    <div class="section-heading-row">
+                        <h2>Create Project</h2>
+                    </div>
+
+                    <form id="createProjectForm" class="create-project-form">
+
+                        <div class="form-group">
+
+                            <label for="projectName">
+                                Project Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="projectName"
+                                name="projectName"
+                                placeholder="What are you building?"
+                                minlength="2"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectCategory">
+                                Category
+                            </label>
+
+                            <input
+                                type="text"
+                                id="projectCategory"
+                                name="projectCategory"
+                                placeholder="AI, Web Development, Design..."
+                                minlength="2"
+                                maxlength="60"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectDescription">
+                                Description
+                            </label>
+
+                            <textarea
+                                id="projectDescription"
+                                name="projectDescription"
+                                rows="4"
+                                minlength="10"
+                                maxlength="2000"
+                                placeholder="Describe your project idea..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectSkills">
+                                Required Skills
+                            </label>
+
+                            <input
+                                type="text"
+                                id="projectSkills"
+                                name="projectSkills"
+                                placeholder="Python, React, UI/UX"
+                                required
+                            >
+
+                            <span class="form-hint">
+                                Separate skills with commas.
+                            </span>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectTeamSize">
+                                Team Size
+                            </label>
+
+                            <select
+                                id="projectTeamSize"
+                                name="projectTeamSize"
+                                required
+                            >
+                                <option value="2">2 Members</option>
+                                <option value="3" selected>3 Members</option>
+                                <option value="4">4 Members</option>
+                                <option value="5">5 Members</option>
+                                <option value="6">6 Members</option>
+                                <option value="8">8 Members</option>
+                                <option value="10">10 Members</option>
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="primary-action"
+                            id="createProjectButton"
+                        >
+                            Create Project
+                        </button>
+
+                        <p
+                            id="createProjectMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- PUBLIC PROJECTS -->
+                <section class="dashboard-section projects-section">
+
+                    <div class="section-heading-row">
+
+                        <h2>Projects</h2>
+
+                        <a href="explore.html" class="panel-link">
+                            Explore All →
+                        </a>
+
+                    </div>
+
+                    <div
+                        id="discoverProjectsGrid"
+                        class="dashboard-projects-grid"
+                        aria-live="polite"
+                    >
+
+                        <div class="dashboard-placeholder">
+                            Loading projects...
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- MY ACTIVE PROJECTS -->
+            <section class="dashboard-section active-projects-section">
+
+                <div class="section-heading-row">
+
+                    <h2>My Active Projects</h2>
+
+                </div>
+
+                <div
+                    id="myProjectsGrid"
+                    class="dashboard-projects-grid"
+                    aria-live="polite"
+                >
+
+                    <div class="dashboard-placeholder">
+                        Loading your projects...
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- AUTHENTICATION -->
+    <script src="../js/auth.js"></script>
+
+    <!-- DASHBOARD FUNCTIONALITY -->
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

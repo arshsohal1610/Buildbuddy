@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BuildBuddy</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-page profile-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    
+<aside class="dashboard-sidebar">
+
+    <a href="../index.html" class="dashboard-brand">
+        <span class="brand-icon">⚒</span>
+        <span>BuildBuddy</span>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="explore.html" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>Explore</span>
+        </a>
+
+        <a href="chat.html" class="nav-item">
+            <span class="nav-icon">▢</span>
+            <span>Messages</span>
+        </a>
+
+        <a href="profile.html" class="nav-item active" aria-current="page">
+            <span class="nav-icon">♙</span>
+            <span>My Profile</span>
+        </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <button
+            id="themeToggle"
+            class="sidebar-action theme-toggle"
+            type="button"
+            aria-label="Switch theme"
+            title="Switch theme"
+        >
+            ☾
+        </button>
+
+        <button
+            id="logoutBtn"
+            class="sidebar-action logout-action"
+            type="button"
+        >
+            <span>⇥</span>
+            Sign out
+        </button>
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-user-avatar" id="userAvatar">
+                B
+            </div>
+
+            <div class="sidebar-user-info">
+                <strong id="sidebarUserName">Builder</strong>
+                <span id="sidebarUserEmail">Loading account...</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+            <div>
+                <p class="topbar-eyebrow">YOUR SPACE</p>
+                <h1>My Profile</h1>
+            </div>
+
+            <button type="button" id="editProfileBtn" class="primary-button">
+                Edit Profile
+            </button>
+        </header>
+
+        <div class="profile-content">
+
+            <!-- LOADING -->
+            <div id="profileLoading" class="profile-loading">
+                Loading your profile...
+            </div>
+
+            <!-- PROFILE -->
+            <div id="profileContent" hidden>
+
+                <!-- PROFILE HERO -->
+                <section class="profile-hero">
+
+                    <div class="profile-avatar-large" id="profileAvatar">
+                        B
+                    </div>
+
+                    <div class="profile-hero-details">
+                        <span class="profile-member-label">
+                            BUILDBUDDY MEMBER
+                        </span>
+
+                        <h2 id="profileName">Your Name</h2>
+
+                        <p id="profileHeadline">
+                            Student · Aspiring Builder
+                        </p>
+
+                        <p id="profileEmail">
+                            email@example.com
+                        </p>
+                    </div>
+
+                </section>
+
+                <!-- ABOUT -->
+                <section class="profile-section">
+                    <div class="profile-section-heading">
+                        <h3>About me</h3>
+                    </div>
+
+                    <p id="profileBio" class="profile-description">
+                        Tell the community a little about yourself.
+                    </p>
+                </section>
+
+                <!-- SKILLS -->
+                <section class="profile-section">
+                    <div class="profile-section-heading">
+                        <h3>My skills</h3>
+                    </div>
+
+                    <div id="profileSkills" class="profile-tags"></div>
+                </section>
+
+                <!-- INTERESTS -->
+                <section class="profile-section">
+                    <div class="profile-section-heading">
+                        <h3>Interests</h3>
+                    </div>
+
+                    <div id="profileInterests" class="profile-tags"></div>
+                </section>
+
+                <!-- LOOKING FOR -->
+                <section class="profile-section">
+                    <div class="profile-section-heading">
+                        <h3>I'm looking for</h3>
+                    </div>
+
+                    <p id="profileLookingFor" class="profile-description">
+                        Collaborators, teammates and exciting projects.
+                    </p>
+                </section>
+
+                <!-- SOCIAL LINKS -->
+                <section class="profile-section">
+                    <div class="profile-section-heading">
+                        <h3>Connect with me</h3>
+                    </div>
+
+                    <div id="profileSocialLinks" class="profile-social-links">
+                        <p class="profile-muted">
+                            Add your social and portfolio links.
+                        </p>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div id="profileEditModal" class="profile-modal" hidden>
+
+    <div class="profile-modal-backdrop"></div>
+
+    <section
+        class="profile-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editProfileTitle"
+    >
+
+        <header class="profile-modal-header">
+            <div>
+                <span class="profile-member-label">MAKE IT YOURS</span>
+                <h2 id="editProfileTitle">Edit your profile</h2>
+                <p>Let people know who you are and what you build.</p>
+            </div>
+
+            <button type="button" id="closeProfileModal" class="modal-close-button">
+                &times;
+            </button>
+        </header>
+
+        <form id="profileEditForm">
+
+            <div class="profile-form-avatar">
+                <div class="profile-avatar-large" id="editProfileAvatar">B</div>
+                <div>
+                    <strong>Your profile</strong>
+                    <p>Your name and introduction help others find you.</p>
+                </div>
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editName">Full name</label>
+                <input
+                    type="text"
+                    id="editName"
+                    minlength="2"
+                    maxlength="60"
+                    required
+                    placeholder="Your name"
+                >
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editHeadline">Headline</label>
+                <input
+                    type="text"
+                    id="editHeadline"
+                    maxlength="100"
+                    placeholder="AI/ML student · Full-stack developer"
+                >
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editBio">About me</label>
+                <textarea
+                    id="editBio"
+                    maxlength="500"
+                    rows="4"
+                    placeholder="Tell people about yourself..."
+                ></textarea>
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editSkills">Skills</label>
+                <input
+                    type="text"
+                    id="editSkills"
+                    placeholder="Python, React, UI Design"
+                >
+                <small>Separate skills with commas.</small>
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editInterests">Interests</label>
+                <input
+                    type="text"
+                    id="editInterests"
+                    placeholder="AI, startups, hackathons"
+                >
+                <small>Separate interests with commas.</small>
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editLookingFor">I'm looking for</label>
+                <textarea
+                    id="editLookingFor"
+                    maxlength="300"
+                    rows="3"
+                    placeholder="Project teammates, collaborators..."
+                ></textarea>
+            </div>
+
+            <div class="profile-form-divider">
+                <span>LINKS</span>
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editGithub">GitHub URL</label>
+                <input
+                    type="url"
+                    id="editGithub"
+                    placeholder="https://github.com/username"
+                >
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editLinkedin">LinkedIn URL</label>
+                <input
+                    type="url"
+                    id="editLinkedin"
+                    placeholder="https://linkedin.com/in/username"
+                >
+            </div>
+
+            <div class="profile-form-field">
+                <label for="editPortfolio">Portfolio URL</label>
+                <input
+                    type="url"
+                    id="editPortfolio"
+                    placeholder="https://yourportfolio.com"
+                >
+            </div>
+
+            <p id="profileFormMessage" class="profile-form-message" role="status"></p>
+
+            <div class="profile-form-actions">
+                <button type="button" id="cancelProfileEdit" class="secondary-button">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveProfileBtn" class="primary-button">
+                    Save changes
+                </button>
+            </div>
+
+        </form>
+    </section>
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/profile.js"></script>
+
+</body>
+</html>

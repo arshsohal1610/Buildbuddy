@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore | BuildBuddy</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/explore.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/explore.js" defer></script>
+</head>
+
+<body class="dashboard-page explore-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <div class="dashboard-brand">
+            <div class="brand-icon">⚒</div>
+            <span>BuildBuddy</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="explore.html" class="nav-item active">
+                <span class="nav-icon">◎</span>
+                <span>Explore</span>
+            </a>
+
+            <a href="chat.html" class="nav-item">
+                <span class="nav-icon">▢</span>
+                <span>Chat</span>
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>Profile</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button type="button" class="sidebar-action" id="themeToggle">
+                <span class="nav-icon" id="themeIcon">☼</span>
+                <span id="themeLabel">Light mode</span>
+            </button>
+
+            <button type="button" class="sidebar-action" id="logoutBtn">
+                <span class="nav-icon">⇥</span>
+                <span>Sign out</span>
+            </button>
+
+            <div class="sidebar-user">
+                <div class="sidebar-user-avatar" id="userAvatar">U</div>
+
+                <div class="sidebar-user-info">
+                    <strong id="sidebarUserName">Loading...</strong>
+                    <span id="sidebarUserEmail"></span>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <div class="dashboard-content explore-content">
+
+            <section class="explore-header">
+
+                <span class="section-eyebrow">Explore</span>
+
+                <h1>
+                    Find your next
+                    <span class="gradient-text">build buddy</span>
+                </h1>
+
+                <p>
+                    Search by name, skill or domain — then send a quick hello.
+                </p>
+
+            </section>
+
+
+            <!-- SEARCH -->
+            <section class="explore-search-section">
+
+                <div class="explore-search-wrapper">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        id="exploreSearch"
+                        placeholder="Search by name, skill, or domain..."
+                        autocomplete="off"
+                        aria-label="Search BuildBuddy users"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearSearch"
+                        class="clear-search"
+                        aria-label="Clear search"
+                        hidden
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- FILTERS -->
+            <section class="explore-filters" aria-label="Filter users">
+
+                <button type="button" class="filter-chip active" data-filter="all">
+                    All
+                </button>
+
+                <button type="button" class="filter-chip" data-filter="ai/ml">
+                    AI/ML
+                </button>
+
+                <button type="button" class="filter-chip" data-filter="web development">
+                    Web Development
+                </button>
+
+                <button type="button" class="filter-chip" data-filter="app development">
+                    App Development
+                </button>
+
+                <button type="button" class="filter-chip" data-filter="designers">
+                    Designers
+                </button>
+
+                <button type="button" class="filter-chip" data-filter="beginners">
+                    Beginners
+                </button>
+
+                <button type="button" class="filter-chip" data-filter="experts">
+                    Experts
+                </button>
+
+            </section>
+
+
+<!-- INCOMING CONNECTION REQUESTS -->
+<section class="incoming-requests-section" id="incomingRequestsSection" hidden>
+
+    <div class="incoming-requests-header">
+        <div>
+            <span class="section-eyebrow">Your Network</span>
+            <h2>Connection Requests</h2>
+            <p>People who want to connect and build with you.</p>
+        </div>
+
+        <span class="incoming-requests-count" id="incomingRequestsCount">
+            0 requests
+        </span>
+    </div>
+
+    <div class="incoming-requests-list" id="incomingRequestsList">
+        <!-- Requests rendered dynamically -->
+    </div>
+
+</section>
+
+
+            <!-- RESULTS HEADER -->
+            <section class="explore-results-header">
+
+                <div>
+                    <h2 id="resultsTitle">BuildBuddies</h2>
+                    <p id="resultsSubtitle">
+                        Discover people to create something amazing with.
+                    </p>
+                </div>
+
+                <span id="userResultsCount" class="results-count">
+                    Loading users...
+                </span>
+
+            </section>
+
+
+            <!-- USERS GRID -->
+            <section
+                class="explore-users-grid"
+                id="exploreUsersGrid"
+                aria-live="polite"
+            >
+
+                <div class="explore-loading" id="exploreLoading">
+                    <div class="loading-spinner"></div>
+                    <p>Finding your BuildBuddies...</p>
+                </div>
+
+            </section>
+
+
+            <!-- EMPTY STATE -->
+            <section class="explore-empty-state" id="exploreEmptyState" hidden>
+
+                <div class="empty-state-icon">⌕</div>
+
+                <h3 id="emptyStateTitle">
+                    No buddies match that search yet.
+                </h3>
+
+                <p id="emptyStateDescription">
+                    Try searching for another name or skill.
+                </p>
+
+                <button type="button" id="resetExploreFilters">
+                    Clear search and filters
+                </button>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
