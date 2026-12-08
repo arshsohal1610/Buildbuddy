@@ -582,3 +582,52 @@ body.light-theme .profile-modal-content .secondary-button {
 body.light-theme .profile-modal-content .close-modal {
     color: #17313a;
 }
+/* ========================================
+   PROFILE EDIT MODAL - LIGHT THEME FIX
+======================================== */
+
+body.light-theme .profile-modal-card {
+    background: #ffffff;
+    color: #17313a;
+    border-color: #e1e8eb;
+}
+
+body.light-theme .profile-modal-card h1,
+body.light-theme .profile-modal-card h2,
+body.light-theme .profile-modal-card h3,
+body.light-theme .profile-modal-card label,
+body.light-theme .profile-modal-card strong {
+    color: #17313a;
+}
+
+body.light-theme .profile-modal-card p {
+    color: #607780;
+}
+
+body.light-theme .profile-modal-card input,
+body.light-theme .profile-modal-card textarea {
+    background: #f7f9fa;
+    color: #17313a;
+    border-color: #d5e1e5;
+}
+
+body.light-theme .profile-modal-card input::placeholder,
+body.light-theme .profile-modal-card textarea::placeholder {
+    color: #81949b;
+}
+
+body.light-theme .profile-modal-card input:focus,
+body.light-theme .profile-modal-card textarea:focus {
+    border-color: #19bcb6;
+}
+
+body.light-theme .profile-modal-card .secondary-button,
+body.light-theme .profile-modal-card .modal-close-button {
+    background: #edf2f4;
+    color: #17313a;
+    border-color: #d5e1e5;
+}
+
+body.light-theme .profile-modal-backdrop {
+    background: rgba(15, 35, 45, 0.45);
+}
